@@ -1065,6 +1065,9 @@ do
 
   vim.keymap.set('n', '<leader>gv', '<cmd>SlangJump<cr>', { desc = '[G]o to [v]py or gv' })
   vim.keymap.set('n', '<leader>gd', '<cmd>SlangDefinition<cr>', { desc = '[G]o to module [d]efinition' })
+
+  -- vim-bufkill
+  vim.pack.add { gh 'qpkorr/vim-bufkill' }
 end
 
 -- The line beneath this is called `modeline`. See `:help modeline`

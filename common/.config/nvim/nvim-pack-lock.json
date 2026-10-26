@@ -93,6 +93,10 @@
       "rev": "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
+    "vim-bufkill": {
+      "rev": "3113181d0c1bfb8719f3ddcd2e2f35a8d763d1e5",
+      "src": "https://github.com/qpkorr/vim-bufkill"
+    },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
