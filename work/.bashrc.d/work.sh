@@ -45,6 +45,7 @@ alias sws='pgr > /dev/null && setupws && popd > /dev/null'
 alias swsf='pgr > /dev/null && setupws skippy && popd > /dev/null'
 alias va="nvim /prj/sco3/data/$USER/allocation.md"
 alias ca="cat /prj/sco3/data/$USER/allocation.md"
+alias pdguru='/kits/alabs/pdctrl/pdguru/pdguru_kit_20260804_230220_live/scripts/pdguru.sh --tui'
 
 function rbdev() {
     local branch="$(git -C $ASIC_HOME rev-parse --abbrev-ref HEAD)"
