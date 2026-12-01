@@ -122,7 +122,7 @@ do
   --  Schedule the setting after `UiEnter` because it can increase startup-time.
   --  Remove this option if you want your OS clipboard to remain independent.
   --  See `:help 'clipboard'`
-  vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
+  -- vim.schedule(function() vim.o.clipboard = 'unnamedplus' end)
 
   -- Enable break indent
   vim.o.breakindent = true
@@ -256,6 +256,19 @@ end
 -- Remap movement between buffers
 vim.keymap.set('n', 'gn', ':bn<CR>', { desc = 'Switch to next buffer' })
 vim.keymap.set('n', 'gp', ':bp<CR>', { desc = 'Switch to previous buffer' })
+
+-- Keymaps to copy/paste to system clipboard
+vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', {desc = 'Yank to system clipboard'})
+vim.keymap.set({"n", "v"}, "<leader>p", '"+p', {desc = 'Paste from system clipboard'})
+
+-- Maintain system clipboard when exiting nvim (BRITTLE, relies on xclip)
+vim.api.nvim_create_autocmd("VimLeave", {
+  callback = function()
+    local contents = vim.fn.getreg("+")
+    if contents == "" then return end
+    vim.fn.system("xclip -selection clipboard -i >/dev/null 2>&1", contents)
+  end,
+})
 
 -- ============================================================
 -- SECTION 3: PLUGIN MANAGER INTRO
